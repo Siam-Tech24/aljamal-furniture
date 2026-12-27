@@ -208,7 +208,6 @@
                 <a href="index.html"><i class="fa-solid fa-home"></i>بيت</a>
                 <a href="#" class="current_site"><i class="fa-solid fa-layer-group"></i>مجموعات</a>
                 <a href="uncomeplete.html"><i class="fa-solid fa-shop"></i>صالة عرض</a>
-                <a href="uncomeplete.html"><i class="fa-solid fa-circle-info"></i>معلومات عنا</a>
                 <a href="#contacts"><i class="fa-solid fa-phone"></i>اتصل بنا</a>
                 <a href="uncomeplete.html"><i class="fa-solid fa-star"></i>مراجعات</a>
             </nav>
@@ -220,7 +219,6 @@
                 <a href="index.html"><i class="fa-solid fa-home"></i>بيت</a>
                 <a href="#" class="current_site"><i class="fa-solid fa-layer-group"></i>مجموعات</a>
                 <a href="uncomeplete.html"><i class="fa-solid fa-shop"></i>صالة عرض</a>
-                <a href="uncomeplete.html"><i class="fa-solid fa-circle-info"></i>معلومات عنا</a>
                 <a href="#contacts"><i class="fa-solid fa-phone"></i>اتصل بنا</a>
                 <a href="uncomeplete.html"><i class="fa-solid fa-star"></i>مراجعات</a>
             </nav>
@@ -281,7 +279,7 @@
 
             card.innerHTML = `
             <div class="card_image_wrapper">
-                <img src="furniture_pics/${i}.jpg" alt="furniture_image" onerror="this.closest('.product_card').style.display='none';">
+                <img src="furniture_pics/${i}.jpg" alt="furniture_image" onerror="this.closest('.product_card').style.display='none';" onclick="this.requestFullscreen()">
             </div>
         `;
 
