@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورشتنا</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="icon" href="logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="navbar.css">
+    <style>
+        :root {
+            --bg: #f5f5f3;
+            --panel: rgba(255, 255, 255, 0.72);
+            --panel-strong: #ffffff;
+            --text: #161616;
+            --muted: #383838;
+            --line: rgba(22, 22, 22, 0.1);
+            --shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: 0.3s ease-out;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text);
+        }
+
+        .orange {
+            color: orangered;
+        }
+
+        .workshop {
+            max-width: 1200px;
+            margin: 36px auto 64px;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .workshop_header {
+            text-align: center;
+            max-width: 660px;
+        }
+
+        .workshop_header h1 {
+            margin: 0 0 10px;
+            font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+        }
+
+        .workshop_subtitle {
+            margin: 0;
+            color: var(--muted);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .main_pics {
+            display: flex;
+            margin: 0;
+            padding: 0;
+            gap: 0;
+            border-radius: 18px;
+            overflow: hidden;
+            width: 90vw;
+            max-width: 450px;
+            height: 400px;
+            direction: ltr;
+            box-shadow: var(--shadow);
+        }
+
+        .image1_cont {
+            height: 100%;
+            width: 50%;
+            overflow: hidden;
+        }
+
+        .main_pics .image1 {
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            object-fit: cover;
+            display: block;
+            object-position: top;
+        }
+
+        .main_pics .second_cont {
+            display: flex;
+            margin: 0;
+            flex-direction: column;
+            gap: 0;
+            width: 50%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .main_pics .second_cont img {
+            width: 100%;
+            height: 50%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image3 {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            height: 50%;
+            cursor: pointer;
+        }
+
+        .image3_bg {
+            position: absolute;
+            inset: 0;
+            background-image: url("ws_pics/image3.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .image3::after {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.65);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            content: "شاهد المزيد من الصور";
+            color: #fff;
+            font-weight: 600;
+            font-size: 1rem;
+            z-index: 2;
+        }
+
+        .main_pics .image1:hover,
+        .main_pics .second_cont img:hover,
+        .image3:hover .image3_bg {
+            transform: scale(1.08);
+        }
+
+        .workshop_highlights {
+            width: 100%;
+            max-width: 450px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .highlight_card {
+            background: var(--panel-strong);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 18px 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 20px;
+            direction: ltr;
+        }
+
+        .highlight-data {
+            direction: rtl;
+        }
+
+        .highlight_card:hover, .workshop_location:hover {
+            transform: translateY(-5px);
+        }
+
+        .highlight_card h2 {
+            margin: 0 0 6px;
+            font-size: 1.05rem;
+            color: orangered;
+        }
+
+        .highlight_card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.98rem;
+            line-height: 1.6;
+        }
+
+        .highlight-icon {
+            font-size: 45px;
+            color: orangered;
+            margin: auto 10px;
+        }
+
+        @media (min-width: 900px) {
+            .workshop {
+                gap: 36px;
+                margin-top: 48px;
+                margin-bottom: 84px;
+            }
+
+            .main_pics {
+                width: 100%;
+                max-width: 1120px;
+                height: 540px;
+                border-radius: 22px;
+            }
+
+            .image1_cont {
+                width: 58%;
+            }
+
+            .main_pics .second_cont {
+                width: 42%;
+            }
+
+            .image3::after {
+                font-size: 1.25rem;
+            }
+
+            .workshop_highlights {
+                max-width: 1120px;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+        }
+
+        .pop-container {
+            width: 100%;
+            height: 100%;
+            display: none;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.158), rgba(0, 0, 0, 0.815));
+            position: fixed;
+            top: 0;
+            left: 0;
+            animation: intro2 0.3s forwards;
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes intro1 {
+            from {
+                opacity: 0;
+                transform: translateY(100%);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0%);
+            }
+        }
+
+        @keyframes intro2 {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .pop {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 90%;
+            height: 90%;
+            max-width: 550px;
+            max-height: 400px;
+            background-color: #ffffff;
+            box-shadow: 0 0 rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 0, 0, 0.144);
+            position: relative;
+            opacity: 0;
+            transform: translateY(100%);
+            animation: intro1 0.3s ease-in-out forwards;
+            box-sizing: border-box;
+        }
+
+        .close {
+            position: absolute;
+            left: 8px;
+            top: 8px;
+            border-radius: 50%;
+            height: 40px;
+            width: 40px;
+            border: 1px solid rgba(0, 0, 0, 0.664);
+            background-color: rgb(255, 137, 2);
+            transition: 0.3s;
+            z-index: 15;
+            color: white;
+        }
+
+        .close:hover {
+            background-color: orangered;
+        }
+
+        .image_con {
+            z-index: 14;
+            background-color: green;
+            width: 100%;
+            height: 80%;
+            overflow: hidden;
+            border-radius: 15px 15px 0px 0px;
+            display: flex;
+            flex-wrap: nowrap;
+            direction: ltr;
+            box-sizing: border-box;
+        }
+
+        .sec_con {
+            position: relative;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow-x: scroll;
+            overflow-y: hidden;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            scroll-snap-type: x mandatory;
+        }
+
+        .sec_con::-webkit-scrollbar,
+        .sec_con::-webkit-scrollbar-button,
+        .sec_con::-webkit-scrollbar-track {
+            display: none;
+        }
+
+        .more_pic {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            scroll-snap-align: start;
+        }
+
+        .button_con {
+            width: 100%;
+            height: 20%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            bottom: 0;
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .scroll_button {
+            width: 50px;
+            height: 50px;
+            font-size: 35px;
+            font-weight: bolder;
+            background-color: rgb(255, 137, 2);
+            color: white;
+            border: 1px solid rgba(0, 0, 0, 0.062);
+            text-align: center;
+            border-radius: 50%;
+        }
+
+        .scroll_button:hover {
+            background-color: orangered;
+        }
+
+        .workshop_location {
+            width: 100%;
+            max-width: 450px;
+            background: var(--panel-strong);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+            text-align: right;
+        }
+
+        .location_header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .location_header h2 {
+            margin: 0;
+            font-size: 1.05rem;
+            color: orangered;
+        }
+
+        .location_header span {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .location_pic {
+            display: block;
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 10px;
+        }
+
+        @media (min-width: 900px) {
+            .workshop_location {
+                max-width: 1120px;
+                padding: 20px;
+                border-radius: 18px;
+            }
+
+            .location_pic {
+                height: 360px;
+                border-radius: 14px;
+            }
+        }
+
+
+        footer {
+            background-color: rgb(22, 22, 22);
+            color: #f1f1f1;
+            padding: 50px 20px 20px;
+            border-top: 4px solid orangered;
+        }
+
+        .footer_container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer_col {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .footer_col.brand_col {
+            align-items: flex-start;
+        }
+
+        .footer_col img {
+            width: 60px;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .footer_col h3,
+        .footer_col h4 {
+            margin: 0;
+            color: #fff;
+        }
+
+        .footer_col h4 {
+            font-size: 1.1rem;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .footer_col h4::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 35px;
+            height: 2px;
+            background-color: orangered;
+        }
+
+        .footer_col p,
+        .footer_col a {
+            color: #bbb;
+            font-size: 0.95rem;
+            text-decoration: none;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .footer_col a:hover {
+            color: orangered;
+        }
+
+        .footer_contacts {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .contact_item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            direction: ltr;
+            justify-content: flex-end;
+        }
+
+        .contact_item i {
+            color: orangered;
+            font-size: 1.1rem;
+        }
+
+        .footer_bottom {
+            max-width: 1200px;
+            margin: 20px auto 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        @media (max-width: 768px) {
+            .footer_bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a href="#" class="brand" aria-label="Aljamal home">
+                <img src="logo.png" alt="Aljamal logo" class="brand-logo">
+            </a>
+
+            <nav class="nav" aria-label="Main navigation">
+                <a href="index.html"><i class="fa-solid fa-home"></i>بيت</a>
+                <a href="collection.html"><i class="fa-solid fa-layer-group"></i>مجموعات</a>
+                <a href="shop.html" class="current_site"><i class="fa-solid fa-industry"></i>الورشة</a>
+                <a href="#contacts"><i class="fa-solid fa-phone"></i>اتصل بنا</a>
+                <a href="review.html"><i class="fa-solid fa-star"></i>آراء العملاء</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <div class="bottom_nav">
+            <nav class="nav">
+                <a href="index.html"><i class="fa-solid fa-home"></i>بيت</a>
+                <a href="collection.html"><i class="fa-solid fa-layer-group"></i>مجموعات</a>
+                <a href="shop.html" class="current_site"><i class="fa-solid fa-industry"></i>الورشة</a>
+                <a href="#contacts"><i class="fa-solid fa-phone"></i>اتصل بنا</a>
+                <a href="review.html"><i class="fa-solid fa-star"></i>آراء العملاء</a>
+            </nav>
+        </div>
+        <div class="pop-container" id="pop-container">
+            <div class="pop" id="pop">
+                <button class="close" id="close">
+                    إغلاق
+                </button>
+                <div class="image_con">
+                    <div class="sec_con" id="sec_con">
+                        <img src="ws_pics/image2.jpg" alt="" class="more_pic" onclick="this.requestFullscreen()">
+                        <img src="ws_pics/image3.jpg" alt="" class="more_pic" onclick="this.requestFullscreen()">
+                        <img src="ws_pics/image4.jpg" alt="" class="more_pic" onclick="this.requestFullscreen()">
+                        <img src="ws_pics/image5.jpg" alt="" class="more_pic" onclick="this.requestFullscreen()">
+                        <img src="ws_pics/image6.jpg" alt="" class="more_pic" onclick="this.requestFullscreen()">
+                        <img src="ws_pics/image7.jpg" alt="" class="more_pic" onclick="this.requestFullscreen()">
+                        <img src="ws_pics/image8.jpg" alt="" class="more_pic" onclick="this.requestFullscreen()">
+                        <img src="ws_pics/image9.jpg" alt="" class="more_pic" onclick="this.requestFullscreen()">
+                        <img src="ws_pics/image10.jpg" alt="" class="more_pic" onclick="this.requestFullscreen()">
+                        <img src="ws_pics/image11.jpg" alt="" class="more_pic" onclick="this.requestFullscreen()">
+                        <img src="ws_pics/image12.jpg" alt="" class="more_pic" onclick="this.requestFullscreen()">
+                        <img src="ws_pics/image13.jpg" alt="" class="more_pic" onclick="this.requestFullscreen()">
+                    </div>
+                </div>
+                <div class="button_con">
+                    <button class="scroll_button" id="right"><i class="fa-solid fa-arrow-right"></i></button>
+                    <button class="scroll_button" id="left"><i class="fa-solid fa-arrow-left"></i></button>
+                </div>
+            </div>
+        </div>
+        <article class="workshop">
+            <div class="workshop_header">
+                <h1>
+                    شاهد <span class="orange">ورشتنا</span>
+                </h1>
+                <p class="workshop_subtitle">
+                    جولة داخل مراحل النجارة والتشطيب اليدوي التي تمنح كل قطعة متانة وتفاصيل دقيقة.
+                </p>
+            </div>
+            <div class="main_pics" id="main_pics" onclick="pops()">
+                <div class="image1_cont">
+                    <img src="ws_pics/image1.jpg" alt="نجار يعمل على الخشب في الورشة" class="image1">
+                </div>
+                <div class="second_cont">
+                    <img src="ws_pics/image2.jpg" alt="تجهيز الألواح الخشبية">
+                    <div class="image3" role="button" tabindex="0" aria-label="شاهد المزيد من الصور">
+                        <div class="image3_bg"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="workshop_highlights">
+                <div class="highlight_card">
+                    <i class="fa-solid fa-couch highlight-icon"></i>
+                    <div class="highlight-data">
+                        <h2>أخشاب مختارة بعناية</h2>
+                        <p>نعتمد خامات تتحمل الاستخدام اليومي وتحافظ على مظهرها لسنوات.</p>
+                    </div>
+
+                </div>
+                <div class="highlight_card">
+                    <i class="fa-solid fa-hammer highlight-icon"></i>
+                    <div class="highlight-data">
+                        <h2>حرفية وتشطيب يدوي</h2>
+                        <p>كل زاوية ومفصل يمر بفحص دقيق قبل الانتقال إلى مرحلة التجميع.</p>
+                    </div>
+
+                </div>
+                <div class="highlight_card">
+                    <i class="fa-solid fa-ruler highlight-icon"></i>
+                    <div class="highlight-data">
+                        <h2>تفصيل حسب المساحة</h2>
+                        <p>نوائم المقاسات والتشطيبات لتنسجم مع غرف المعيشة والمجالس.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="workshop_location">
+                <div class="location_header">
+                    <h2>موقع الورشة</h2>
+                    <span>افتح الموقع في خرائط قوقل</span>
+                </div>
+                <a href="https://maps.app.goo.gl/hs5H63sjzmE2UT6u8">
+                    <img src="ws_pics/location.jpg" alt="خريطة موقع ورشة أثاث الجمل" class="location_pic">
+                </a>
+            </div>
+        </article>
+    </main>
+    <footer>
+        <div class="footer_container">
+            <!-- Column 1: Brand Info -->
+            <div class="footer_col brand_col">
+                <img src="logo.png" alt="Al-Jamal logo">
+                <h3 class="orange">أثاث الجمل</h3>
+                <p>أثاث أنيق يواكب حياتك اليومية ويريّحك ويجمل كل زاوية في بيتك.</p>
+            </div>
+
+
+
+
+            <!-- Column 3: Contacts -->
+            <div class="footer_col">
+                <h4>تواصل معنا</h4>
+                <div class="footer_contacts" id="contacts">
+                    <div class="contact_item">
+                        <a href="tel:+966503795987">+966 50 379 5987</a>
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div class="contact_item">
+                        <a href="https://wa.me/+966503795987" target="_blank">+966 50 379 5987</a>
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div class="contact_item">
+                        <a href="https://www.tiktok.com/@user51785498659003?_r=1&_t=ZS-9AWbyBmHoJR"
+                            target="_blank">AL-JAMAL FURNITURE</a>
+                        <i class="fa-brands fa-tiktok"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer_bottom">
+            <p>&copy; 2026 أثاث الجمل. جميع الحقوق محفوظة.</p>
+            <p>أثاث عصري يجمع بين الأصالة والفخامة</p>
+        </div>
+    </footer>
+    <script>
+
+        function pops() {
+            const pop_con = document.getElementById("pop-container");
+            const close = document.getElementById("close");
+            const pop = document.getElementById("pop");
+            const right = document.getElementById("right");
+            const left = document.getElementById("left");
+            const sec_con = document.getElementById("sec_con");
+
+            pop_con.style.display = "flex";
+
+            // Reset position in case it was slid down previously
+            pop.style.transform = "translateY(0%)";
+
+            close.addEventListener("click", async () => {
+                // 1. Start the slide-down animation immediately
+                const animation = pop.animate(
+                    [
+                        { transform: "translateY(0%)" },
+                        { transform: "translateY(100%)" }
+                    ],
+                    {
+                        duration: 300,
+                        easing: "ease-in-out"
+                    }
+                );
+
+                // 2. Wait for the animation to actually finish
+                await animation.finished;
+
+                // 3. Hide the container
+                pop_con.style.display = "none";
+            }, { once: true }); // Prevents stacking duplicate listeners
+
+            right.addEventListener("click", () => {
+                let width = document.querySelector(".more_pic").getBoundingClientRect().width;
+                sec_con.scrollBy({
+                    left: width,
+                    behavior: "smooth"
+                });
+            })
+
+
+            left.addEventListener("click", () => {
+                let width = document.querySelector(".more_pic").getBoundingClientRect().width;
+                sec_con.scrollBy({
+                    left: -width,
+                    behavior: "smooth"
+                });
+            })
+
+        }
+
+    </script>
+</body>
+
+</html>
