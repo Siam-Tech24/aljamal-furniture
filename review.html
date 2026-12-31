@@ -357,7 +357,7 @@
                             </div>
                         </div>
                         <div class="dif">
-                            <input type="submit" name="" id="" class="submit" onclick="alert('الميزة قيد التطوير')"
+                            <input type="submit" name="" id="" class="submit" onclick="subm()"
                                 value="إرسال التقييم">
                         </div>
                     </form>
@@ -414,9 +414,16 @@
     </footer>
     <script>
         function clicked_star(el) {
+            const allstar = document.querySelectorAll(".review_star");
+
+            allstar.forEach((each)=>{
+                each.classList.remove("selected_star");
+                each.dataset.selected = "no"
+            })
+
+
             const num = el.dataset.number;
             el.dataset.selected = "yes";
-            const allstar = document.querySelectorAll(".review_star");
 
             allstar.forEach((each) => {
                 if (each.dataset.number <= num) {
