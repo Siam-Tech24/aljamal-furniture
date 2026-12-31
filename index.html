@@ -274,6 +274,27 @@
             }
         }
 
+        .text_intro{
+            animation: intro 0.5s ease-in-out forwards;
+        }
+
+        @keyframes intro{
+            from{
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to{
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .product_card,.offer_card{
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
 
         footer {
             background-color: rgb(22, 22, 22);
@@ -410,7 +431,7 @@
                 <a href="collection.html"><i class="fa-solid fa-layer-group"></i>مجموعات</a>
                 <a href="shop.html"><i class="fa-solid fa-industry"></i>الورشة</a>
                 <a href="#contacts"><i class="fa-solid fa-phone"></i>اتصل بنا</a>
-                <a href="review.html"><i class="fa-solid fa-star"></i>آراء العملاء</a>
+
             </nav>
         </div>
     </header>
@@ -421,7 +442,7 @@
                 <a href="collection.html"><i class="fa-solid fa-layer-group"></i>مجموعات</a>
                 <a href="shop.html"><i class="fa-solid fa-industry"></i>الورشة</a>
                 <a href="#contacts"><i class="fa-solid fa-phone"></i>اتصل بنا</a>
-                <a href="review.html"><i class="fa-solid fa-star"></i>آراء العملاء</a>
+
             </nav>
         </div>
         <div class="hero_container">
@@ -555,6 +576,7 @@
         <div class="footer_bottom">
             <p>&copy; 2026 أثاث الجمل. جميع الحقوق محفوظة.</p>
             <p>أثاث عصري يجمع بين الأصالة والفخامة</p>
+            <p>تطوير وتنفيذ <a href="https://siam-tech24.github.io" style="color: orangered;">سيام إسلام</a></p>
         </div>
     </footer>
     <script>
@@ -589,6 +611,29 @@
                 });
             }
         });
+    </script>
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('text_intro');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.01
+        });
+
+        const allcards = document.querySelectorAll(".product_card");
+        const morecards = document.querySelectorAll(".offer_card");
+
+        allcards.forEach((card) => {
+            observer.observe(card);
+        });
+
+        morecards.forEach((card)=>{
+            observer.observe(card);
+        })
     </script>
 </body>
 
