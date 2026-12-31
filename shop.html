@@ -303,9 +303,18 @@
             background-color: orangered;
         }
 
+        .pop_logo{
+            position: absolute;
+            width: 55px;
+            height: auto;
+            right: 8px;
+            top: 8px;
+            z-index: 15;
+        }
+
         .image_con {
             z-index: 14;
-            background-color: green;
+            background: linear-gradient(to bottom, white, grey);
             width: 100%;
             height: 80%;
             overflow: hidden;
@@ -590,11 +599,12 @@
                 <button class="close" id="close">
                     إغلاق
                 </button>
+                <img src="logo.png" alt="" class="pop_logo">
                 <div class="image_con">
                     <div class="sec_con" id="sec_con">
                         <img src="ws_pics/image2.jpg" alt="" class="more_pic" onclick="this.requestFullscreen()">
                         <img src="ws_pics/image3.jpg" alt="" class="more_pic" onclick="this.requestFullscreen()">
-                        <img src="ws_pics/image4.jpg" alt="" class="more_pic" onclick="this.requestFullscreen()">
+                        <img src="ws_pics/image4.jpg" alt="" class="more_pic" onclick="this.requestFullscreen()" style="object-position: left;">
                         <img src="ws_pics/image5.jpg" alt="" class="more_pic" onclick="this.requestFullscreen()">
                         <img src="ws_pics/image6.jpg" alt="" class="more_pic" onclick="this.requestFullscreen()">
                         <img src="ws_pics/image7.jpg" alt="" class="more_pic" onclick="this.requestFullscreen()">
