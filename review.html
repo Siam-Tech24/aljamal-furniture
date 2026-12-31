@@ -326,7 +326,7 @@
                     <h2 class="orange title">
                         أضف تقييمك
                     </h2>
-                    <form action="" class="input_form">
+                    <form action="" class="input_form" onsubmit="subm()">
                         <div class="pair">
                             <label for="name">اكتب اسمك</label>
                             <input type="text" placeholder="الاسم" name="name" id="name" required>
@@ -357,8 +357,7 @@
                             </div>
                         </div>
                         <div class="dif">
-                            <input type="submit" name="" id="" class="submit" onclick="subm()"
-                                value="إرسال التقييم">
+                            <input type="submit" name="" id="" class="submit" value="إرسال التقييم">
                         </div>
                     </form>
                 </div>
@@ -416,7 +415,7 @@
         function clicked_star(el) {
             const allstar = document.querySelectorAll(".review_star");
 
-            allstar.forEach((each)=>{
+            allstar.forEach((each) => {
                 each.classList.remove("selected_star");
                 each.dataset.selected = "no"
             })
@@ -433,7 +432,7 @@
         }
 
         function subm() {
-            onclick = "alert('الميزة قيد التطوير')";
+            alert('الميزة قيد التطوير');
             const form_con = document.getElementById("form_con");
 
             form_con.innerHTML = `
