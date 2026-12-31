@@ -22,8 +22,8 @@
             margin: 0;
             padding: 0;
         }
-        
-        h1{
+
+        h1 {
             margin: 30px;
         }
 
@@ -71,6 +71,28 @@
 
         .product_card:hover img {
             transform: scale(1.05);
+        }
+
+
+        .text_intro {
+            animation: intro 0.5s ease-in-out forwards;
+        }
+
+        @keyframes intro {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .product_card{
+            transform: translateY(20px);
+            opacity: 0;
         }
 
 
@@ -209,7 +231,7 @@
                 <a href="#" class="current_site"><i class="fa-solid fa-layer-group"></i>مجموعات</a>
                 <a href="shop.html"><i class="fa-solid fa-industry"></i>الورشة</a>
                 <a href="#contacts"><i class="fa-solid fa-phone"></i>اتصل بنا</a>
-                <a href="review.html"><i class="fa-solid fa-star"></i>آراء العملاء</a>
+
             </nav>
         </div>
     </header>
@@ -220,10 +242,12 @@
                 <a href="#" class="current_site"><i class="fa-solid fa-layer-group"></i>مجموعات</a>
                 <a href="shop.html"><i class="fa-solid fa-industry"></i>الورشة</a>
                 <a href="#contacts"><i class="fa-solid fa-phone"></i>اتصل بنا</a>
-                <a href="review.html"><i class="fa-solid fa-star"></i>آراء العملاء</a>
+
             </nav>
         </div>
-        <center><h1>مجموعتنا</h1></center>
+        <center>
+            <h1>مجموعتنا</h1>
+        </center>
         <hr>
         <div class="main_div">
             <div class="image_container">
@@ -266,6 +290,7 @@
         <div class="footer_bottom">
             <p>&copy; 2026 أثاث الجمل. جميع الحقوق محفوظة.</p>
             <p>أثاث عصري يجمع بين الأصالة والفخامة</p>
+            <p>تطوير وتنفيذ <a href="https://siam-tech24.github.io" style="color: orangered;">سيام إسلام</a></p>
         </div>
     </footer>
     <script>
@@ -285,6 +310,23 @@
 
             container.appendChild(card);
         }
+    </script>
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('text_intro');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.01
+        });
+
+        const allcards = document.querySelectorAll(".product_card");
+        allcards.forEach((each) => {
+            observer.observe(each);
+        })
     </script>
 </body>
 
